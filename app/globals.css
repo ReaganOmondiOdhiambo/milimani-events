@@ -21,6 +21,13 @@ body {
   background: #ffffff;
 }
 
+@media (min-width: 1024px) {
+  .max-w-\[84rem\] {
+    width: 80vw;
+    max-width: 80vw;
+  }
+}
+
 * {
   box-sizing: border-box;
 }

@@ -250,7 +250,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section id="about" className="px-3 py-16 sm:px-4 lg:px-5 lg:py-24">
+      <section id="about" className="px-3 py-12 sm:px-4 lg:px-5 lg:py-16">
         <div className="mx-auto max-w-[84rem]">
           <div className="grid gap-5 md:grid-cols-[1fr_0.85fr] md:items-end">
             <Reveal>
@@ -259,46 +259,42 @@ export default async function HomePage() {
               </h2>
             </Reveal>
             <Reveal delay={0.06}>
-              <p className="max-w-md text-sm leading-6 text-slate md:justify-self-end">
-                Since 2016 we have grown into a trusted local team serving our community across events farming lifestyle and transport
+              <p className="max-w-md text-base leading-7 text-slate md:justify-self-end sm:text-lg sm:leading-8">
+                Since 2016 we have grown from one hearse into a trusted local team serving our community through events farming lifestyle and transport
               </p>
             </Reveal>
           </div>
 
-          <div className="mt-7 grid gap-4 md:grid-cols-2 md:items-stretch">
-            <Reveal>
-              <div className="relative aspect-[0.95/1] overflow-hidden rounded-[1.1rem] bg-[#f0f0ed]">
-                <Image
-                  src={aboutImages[0]}
-                  alt="Milimani team supporting local events"
-                  fill
-                  sizes="(max-width: 768px) 100vw, 50vw"
-                  className="object-cover"
-                />
-              </div>
+          <div className="mt-6 grid grid-cols-2 gap-3 md:mt-7 md:gap-4">
+            <Reveal className="relative aspect-square overflow-hidden rounded-[1.1rem] bg-[#f0f0ed] md:row-span-2 md:aspect-auto">
+              <Image
+                src={aboutImages[0]}
+                alt="Milimani team supporting local events"
+                fill
+                sizes="(max-width: 768px) 50vw, 50vw"
+                className="object-cover"
+              />
             </Reveal>
-            <Reveal delay={0.08} className="flex flex-col gap-5">
-              <div className="relative aspect-[1.7/1] overflow-hidden rounded-[1.1rem] bg-[#f0f0ed]">
-                <Image
-                  src={aboutImages[1] ?? aboutImages[0]}
-                  alt="Milimani lifestyle services"
-                  fill
-                  sizes="(max-width: 768px) 100vw, 50vw"
-                  className="object-cover"
-                />
-              </div>
-              <div className="flex flex-1 flex-col items-start justify-center">
-                <p className="max-w-xl text-sm leading-6 text-slate sm:text-[15px] sm:leading-7">
-                  From <span className="font-semibold text-accent">planning</span> to delivery we bring useful services closer to home and support every customer with care
-                </p>
-                <Link
-                  href="/services"
-                  className="mt-5 inline-flex items-center gap-2 rounded-full border border-black/15 px-4 py-2.5 text-xs font-semibold uppercase tracking-wide text-ink transition hover:border-accent hover:text-accent"
-                >
-                  Explore our services
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
-              </div>
+            <Reveal delay={0.08} className="relative aspect-square overflow-hidden rounded-[1.1rem] bg-[#f0f0ed] md:aspect-[1.7/1]">
+              <Image
+                src={aboutImages[1] ?? aboutImages[0]}
+                alt="Milimani lifestyle services"
+                fill
+                sizes="(max-width: 768px) 50vw, 50vw"
+                className="object-cover"
+              />
+            </Reveal>
+            <Reveal delay={0.12} className="col-span-2 flex flex-col items-start justify-center py-2 md:col-span-1">
+              <p className="max-w-xl text-base leading-7 text-slate sm:text-lg sm:leading-8">
+                From <span className="font-semibold text-accent">planning</span> to delivery our team brings local services closer to home and gives every customer reliable support with care throughout the process
+              </p>
+              <Link
+                href="/services"
+                className="mt-5 inline-flex items-center gap-2 rounded-full border border-black/15 px-4 py-2.5 text-xs font-semibold uppercase tracking-wide text-ink transition hover:border-accent hover:text-accent"
+              >
+                Explore our services
+                <ArrowRight className="h-4 w-4" />
+              </Link>
             </Reveal>
           </div>
         </div>
