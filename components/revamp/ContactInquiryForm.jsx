@@ -91,20 +91,20 @@ export default function ContactInquiryForm() {
       </div>
 
       <label className="grid gap-2.5">
-        <span className="text-sm font-semibold text-accent">Message</span>
+        <span className="text-sm font-semibold text-ink">Message</span>
         <textarea
           rows={6}
           required
           value={form.message}
           onChange={(event) => updateField("message", event.target.value)}
           placeholder="Tell us about your event, service needs, or the kind of support you are looking for."
-          className="resize-none rounded-[1.4rem] border border-white/55 bg-white px-5 py-4 text-[15px] text-ink outline-none transition placeholder:text-accent/75 focus:border-accent"
+          className="resize-none border border-black/15 bg-white px-4 py-3.5 text-[15px] text-ink outline-none transition placeholder:text-slate/70 focus:border-accent"
         />
       </label>
 
       <button
         type="submit"
-        className="inline-flex w-fit items-center justify-center rounded-[0.9rem] bg-accent px-7 py-3.5 text-sm font-semibold text-white transition hover:bg-accentDeep"
+        className="inline-flex w-fit items-center justify-center bg-accent px-7 py-3.5 text-sm font-semibold text-white transition hover:bg-accentDeep"
       >
         Send
       </button>
@@ -115,11 +115,11 @@ export default function ContactInquiryForm() {
 function Field({ label, onChange, ...props }) {
   return (
     <label className="grid gap-2.5">
-      <span className="text-sm font-semibold text-accent">{label}</span>
+      <span className="text-sm font-semibold text-ink">{label}</span>
       <input
         {...props}
         onChange={(event) => onChange(event.target.value)}
-        className="rounded-[1rem] border border-white/55 bg-white px-4 py-3.5 text-[14px] text-ink outline-none transition placeholder:text-accent/75 focus:border-accent sm:text-[15px]"
+        className="rounded-none border-0 border-b border-black/20 bg-transparent px-0 py-3 text-[14px] text-ink outline-none transition placeholder:text-slate/70 focus:border-accent sm:text-[15px]"
       />
     </label>
   );
@@ -128,11 +128,11 @@ function Field({ label, onChange, ...props }) {
 function SelectField({ label, onChange, options, ...props }) {
   return (
     <label className="grid gap-2.5">
-      <span className="text-sm font-semibold text-accent">{label}</span>
+      <span className="text-sm font-semibold text-ink">{label}</span>
       <select
         {...props}
         onChange={(event) => onChange(event.target.value)}
-        className="rounded-[1rem] border border-white/55 bg-white px-4 py-3.5 text-[14px] text-ink outline-none transition focus:border-accent sm:text-[15px]"
+        className="rounded-none border-0 border-b border-black/20 bg-transparent px-0 py-3 text-[14px] text-ink outline-none transition focus:border-accent sm:text-[15px]"
       >
         <option value="">Choose service</option>
         {options.map((option) => (

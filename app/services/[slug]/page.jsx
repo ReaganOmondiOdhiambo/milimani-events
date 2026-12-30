@@ -41,75 +41,65 @@ export default async function ServicePage({ params, searchParams }) {
   });
 
   return (
-    <main className="overflow-x-hidden bg-smoke">
-      <NavBar logo={logo} services={services} solidOnLoad />
+    <main className="overflow-x-hidden bg-white">
+      <NavBar logo={logo} services={services} transparentOnLoad />
 
-      <section className="px-3 pb-10 pt-28 sm:px-4 lg:px-5 lg:pb-14 lg:pt-32">
-        <div className="mx-auto max-w-[84rem]">
-          <div className="grid gap-6 lg:grid-cols-[0.96fr_1.04fr] lg:items-stretch">
-            <Reveal className="h-full">
-              <div className="flex h-[26rem] flex-col justify-between rounded-[2.5rem] bg-accent px-8 py-8 text-white shadow-soft sm:h-[28rem] sm:px-10 sm:py-10 lg:h-[32rem]">
-                <div>
-                  <p className="text-xs font-bold uppercase tracking-[0.34em] text-white/86">Service</p>
-                  <h1 className="mt-6 max-w-xl text-4xl font-semibold leading-[0.96] sm:text-5xl lg:text-[3.9rem]">
-                    {service.heroTitle}
-                  </h1>
-                  <p className="mt-6 max-w-2xl text-[15px] leading-7 text-white/86 sm:text-base sm:leading-8">
-                    {service.heroDescription}
-                  </p>
-                </div>
-
-                <div className="mt-8 flex flex-col gap-4 sm:flex-row">
-                  <QuoteTrigger
-                    className="inline-flex items-center justify-center gap-2 rounded-2xl bg-[#b58b56] px-6 py-4 text-sm font-semibold text-white transition hover:bg-[#a67b48]"
-                    service={service.name}
-                  >
-                    Request a Quote
-                    <ArrowRight className="h-4 w-4" />
-                  </QuoteTrigger>
-                  <a
-                    href="tel:+254712345001"
-                    className="inline-flex items-center justify-center rounded-2xl border border-white/22 px-6 py-4 text-sm font-semibold text-white transition hover:border-white/40"
-                  >
-                    Call Us
-                  </a>
-                </div>
-              </div>
-            </Reveal>
-
-            <Reveal delay={0.06} className="h-full">
-              <div className="relative h-[26rem] overflow-hidden rounded-[2.5rem] bg-white shadow-soft sm:h-[28rem] lg:h-[32rem]">
-                {heroVideo ? (
-                  <video
-                    src={heroVideo}
-                    autoPlay
-                    muted
-                    loop
-                    playsInline
-                    className="absolute inset-0 h-full w-full object-cover opacity-16"
-                  />
-                ) : null}
-                <Image
-                  src={heroImage}
-                  alt={service.name}
-                  width={1600}
-                  height={1200}
-                  className="relative h-full w-full object-cover"
-                />
-              </div>
-            </Reveal>
-          </div>
+      <section className="relative min-h-[38rem] overflow-hidden bg-ink text-white lg:min-h-[42rem]">
+        <Image
+          src={heroImage}
+          alt={service.name}
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover"
+        />
+        {heroVideo ? (
+          <video
+            src={heroVideo}
+            autoPlay
+            muted
+            loop
+            playsInline
+            className="absolute inset-0 h-full w-full object-cover opacity-30"
+          />
+        ) : null}
+        <div className="hero-overlay absolute inset-0" />
+        <div className="relative mx-auto flex min-h-[38rem] max-w-[84rem] items-center justify-center px-5 pb-12 pt-28 text-center lg:min-h-[42rem]">
+          <Reveal className="max-w-3xl">
+            <p className="text-xs font-semibold uppercase tracking-[0.3em] text-white/80">Milimani services</p>
+            <h1 className="mt-5 text-balance text-4xl font-semibold leading-[0.98] sm:text-5xl lg:text-6xl">
+              {service.heroTitle}
+            </h1>
+            <p className="mx-auto mt-5 max-w-2xl text-[15px] leading-7 text-white/85 sm:text-base sm:leading-8">
+              {service.heroDescription}
+            </p>
+            <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+              <QuoteTrigger
+                className="inline-flex items-center justify-center gap-2 bg-accent px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-accentDeep"
+                service={service.name}
+              >
+                Request a Quote
+                <ArrowRight className="h-4 w-4" />
+              </QuoteTrigger>
+              <a
+                href="#categories"
+                className="inline-flex items-center justify-center border border-white/50 px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-white/10"
+              >
+                Explore services
+              </a>
+            </div>
+          </Reveal>
         </div>
       </section>
 
       <section className="px-3 py-14 sm:px-4 lg:px-5 lg:py-20">
         <div className="mx-auto max-w-[84rem]">
-          <div className="grid gap-10 border-b border-black/8 pb-12 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16">
+          <div className="grid gap-10 border-b border-black/[0.08] pb-12 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16">
             <Reveal>
               <div className="max-w-2xl">
                 <p className="text-xs font-bold uppercase tracking-[0.35em] text-accent">What We Do</p>
-                <h2 className="mt-5 text-3xl font-semibold leading-[1.02] text-accent sm:text-4xl">
-                  Clean service options that make the next step obvious.
+                <h2 className="mt-5 text-3xl font-semibold leading-[1.02] text-ink sm:text-4xl">
+                  Find the right service for you.
                 </h2>
               </div>
             </Reveal>
@@ -139,7 +129,7 @@ export default async function ServicePage({ params, searchParams }) {
           <Reveal>
             <QuotePanel
               title={`Ready to book ${service.shortName.toLowerCase()} support?`}
-              description="Share the event type, date, guest count, location, and preferred category, and we will respond with a tailored quotation."
+              description="Share what you need, when you need it, and where you are based. We will respond with a tailored quotation."
             />
           </Reveal>
         </div>

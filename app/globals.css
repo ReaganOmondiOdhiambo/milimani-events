@@ -4,7 +4,7 @@
 
 :root {
   color: #0f0f11;
-  background: #f4f4f5;
+  background: #ffffff;
   --accent: #7c9362;
 }
 
@@ -18,9 +18,7 @@ body {
   margin: 0;
   min-width: 320px;
   font-size: 15px;
-  background:
-    radial-gradient(circle at top left, rgba(214, 180, 131, 0.18), transparent 24%),
-    linear-gradient(180deg, #f8f7f5 0%, #f3f2ef 100%);
+  background: #ffffff;
 }
 
 * {
@@ -38,8 +36,7 @@ body {
 }
 
 .section-shell {
-  background: rgba(255, 255, 255, 0.68);
-  backdrop-filter: blur(14px);
+  background: #ffffff;
 }
 
 .soft-grid {

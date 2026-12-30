@@ -10,7 +10,6 @@ import Reveal from "@/components/revamp/Reveal";
 import SectionIntro from "@/components/revamp/SectionIntro";
 import GalleryGrid from "@/components/revamp/GalleryGrid";
 import PremiumMediaCard from "@/components/revamp/PremiumMediaCard";
-import CardCarousel from "@/components/revamp/CardCarousel";
 import QuoteTrigger from "@/components/revamp/QuoteTrigger";
 import { getImageCollection, pickEvery } from "@/lib/media";
 import { services } from "@/lib/services";
@@ -251,8 +250,8 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section id="about" className="px-3 py-16 sm:px-4 lg:px-5 lg:py-[4.5rem]">
-        <div className="soft-grid section-shell mx-auto grid max-w-[84rem] gap-12 rounded-[1.6rem] border border-black/5 px-6 py-10 shadow-soft sm:px-8 lg:grid-cols-[0.85fr_1.15fr]">
+      <section id="about" className="px-3 py-16 sm:px-4 lg:px-5 lg:py-24">
+        <div className="mx-auto grid max-w-[84rem] gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:items-center">
           <Reveal>
             <SectionIntro
               eyebrow="About Us"
@@ -267,19 +266,13 @@ export default async function HomePage() {
           </Reveal>
 
           <Reveal delay={0.08}>
-            <div className="relative min-h-[30rem]">
+            <div className="grid grid-cols-2 gap-3">
               {aboutImages.map((image, index) => (
                 <div
                   key={image}
-                  className={`absolute overflow-hidden rounded-[2rem] border border-white/60 shadow-card ${
-                    index === 0
-                      ? "left-0 top-0 h-64 w-[60%] sm:h-72"
-                      : index === 1
-                        ? "right-0 top-14 h-72 w-[52%] sm:h-80"
-                        : "bottom-0 left-20 h-56 w-[58%] sm:h-64"
-                  }`}
+                  className={`relative overflow-hidden bg-[#f0f0ed] ${index === 0 ? "col-span-2 aspect-[1.8/1]" : "aspect-square"}`}
                 >
-                  <Image src={image} alt={`About image ${index + 1}`} fill className="object-cover transition duration-700 hover:scale-105" />
+                  <Image src={image} alt={`About image ${index + 1}`} fill sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover" />
                 </div>
               ))}
             </div>
@@ -291,234 +284,117 @@ export default async function HomePage() {
         <div className="mx-auto max-w-[84rem]">
           <Reveal>
             <SectionIntro
-              eyebrow="Services"
-              title="Signature services, elevated with clearer hierarchy and richer media."
-              description="The existing services stay in place, but the cards are upgraded with stronger imagery, hover movement, and a sharper premium feel."
+              eyebrow="What we do"
+              title="Everyday services, all in one place."
+              description="Explore practical support for events, farming, carwash, and transport—delivered by one local team."
               centered
             />
           </Reveal>
-          <div className="mt-10">
-            <CardCarousel>
-              {serviceCards.map((service, index) => (
-                <Reveal
-                  key={service.title}
-                  delay={index * 0.04}
-                  className="min-w-[18.5rem] flex-none snap-start sm:min-w-[20rem] lg:min-w-[22rem]"
-                >
-                  <PremiumMediaCard
-                    image={service.image}
-                    title={service.title}
-                    description={service.description}
-                    href={service.href}
-                    tag={service.tag}
-                    cta="View Details"
-                  />
-                </Reveal>
-              ))}
-            </CardCarousel>
+          <div className="mt-10 grid gap-x-6 gap-y-8 sm:grid-cols-2 xl:grid-cols-4">
+            {serviceCards.map((service, index) => (
+              <Reveal key={service.title} delay={index * 0.04}>
+                <PremiumMediaCard
+                  image={service.image}
+                  title={service.title}
+                  description={service.description}
+                  href={service.href}
+                  tag={service.tag}
+                  cta="View Details"
+                />
+              </Reveal>
+            ))}
           </div>
         </div>
       </section>
 
-      <section className="px-3 py-16 sm:px-4 lg:px-5 lg:py-[4.5rem]">
-        <div className="mx-auto max-w-[84rem] rounded-[1.6rem] bg-gradient-to-br from-[#fff6f2] via-[#fbf1e8] to-[#f8efe8] px-6 py-10 shadow-soft sm:px-8">
+      <section className="border-y border-black/[0.08] bg-[#f8f8f6] px-3 py-16 sm:px-4 lg:px-5 lg:py-24">
+        <div className="mx-auto max-w-[84rem]">
           <Reveal>
             <SectionIntro
               eyebrow="Service Highlights"
-              title="A rotating look at the offers clients ask about most."
-              description="Instead of showing only event setups here, this slider moves through highlights from events, farm supply, carwash, kitchen, and transport."
+              title="A closer look at what we offer."
+              description="Browse a few of the services our clients ask about most."
             />
           </Reveal>
-          <div className="mt-10">
-            <CardCarousel autoPlay intervalMs={3800}>
-              {tentingCards.map((card, index) => (
-                <Reveal
-                  key={card.title}
-                  delay={index * 0.04}
-                  className="min-w-[18.5rem] flex-none snap-start sm:min-w-[20rem] lg:min-w-[22rem]"
-                >
-                  <PremiumMediaCard
-                    image={card.image}
-                    title={card.title}
-                    description={card.description}
-                    href={card.href}
-                    tag={card.tag}
-                    cta="Request Quote"
-                  />
-                </Reveal>
-              ))}
-            </CardCarousel>
+          <div className="mt-10 grid gap-x-6 gap-y-8 sm:grid-cols-2 xl:grid-cols-3">
+            {tentingCards.map((card, index) => (
+              <Reveal key={card.title} delay={index * 0.04}>
+                <PremiumMediaCard
+                  image={card.image}
+                  title={card.title}
+                  description={card.description}
+                  href={card.href}
+                  tag={card.tag}
+                  cta="Request Quote"
+                />
+              </Reveal>
+            ))}
           </div>
         </div>
       </section>
 
-      <section className="px-3 py-16 sm:px-4 lg:px-5 lg:py-[4.5rem]">
-        <div className="mx-auto max-w-[84rem] overflow-hidden rounded-[2rem] border border-[#dfd7cb] bg-[#fbf7f1]">
-          <Reveal>
-            <div className="relative px-6 pb-9 pt-8 sm:px-8 lg:px-10 lg:pb-11 lg:pt-10">
-              <div className="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
-                <div className="max-w-xl">
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-[#7f868e]">
-                    How We Work
-                  </p>
-                  <h2 className="mt-3 text-3xl font-semibold leading-tight text-[#12245f] sm:text-[2.55rem]">
-                    How We <span className="text-[#e77b2b]">Get It Done</span>
-                  </h2>
-                </div>
-                <Link
-                  href="/services"
-                  className="inline-flex h-9 items-center justify-center rounded-full border border-[#e6ddcf] bg-white px-4 text-[12px] font-semibold text-[#12245f] transition hover:border-[#e77b2b] hover:text-[#e77b2b]"
-                >
-                  Learn More
-                </Link>
-              </div>
+      <section className="px-3 py-16 sm:px-4 lg:px-5 lg:py-24">
+        <div className="mx-auto max-w-[84rem]">
+          <div className="flex flex-col gap-5 border-b border-black/10 pb-6 sm:flex-row sm:items-end sm:justify-between">
+            <div className="max-w-xl">
+              <p className="text-xs font-bold uppercase tracking-[0.28em] text-accent">How we work</p>
+              <h2 className="mt-3 text-3xl font-semibold leading-tight text-ink sm:text-4xl">
+                Straightforward from start to finish.
+              </h2>
+            </div>
+            <Link href="/services" className="inline-flex items-center gap-2 text-sm font-semibold text-ink transition-colors hover:text-accent">
+              Learn more <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
 
-              <div className="mt-8 grid gap-6 md:grid-cols-3 md:gap-8">
-                {whyChooseUsSteps.map((item, index) => (
-                  <Reveal key={item.title} delay={index * 0.04}>
-                    <article className="max-w-sm">
-                      <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#e77b2b]">
-                        {item.step}
-                      </p>
-                      <h3 className="mt-2 text-[1.02rem] font-semibold leading-snug text-[#12245f]">
-                        {item.title}
-                      </h3>
-                      <p className="mt-2 text-[13px] leading-6 text-[#7a8088]">
-                        {item.description}
-                      </p>
-                    </article>
-                  </Reveal>
-                ))}
-              </div>
-
-              </div>
-          </Reveal>
-
-          <div className="bg-[#12245f] px-6 pb-8 pt-7 text-white sm:px-8 lg:px-10 lg:pb-10">
-            <Reveal>
-              <div className="text-center">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-white/55">
-                  Why Choose Us
-                </p>
-                <h3 className="mt-2 text-2xl font-semibold leading-tight sm:text-[2rem]">
-                  Our <span className="text-[#e77b2b]">Service Approach</span>
-                </h3>
-              </div>
-            </Reveal>
-
-            <div className="mt-8">
-              <Reveal>
-                <article className="mx-auto max-w-[58rem] rounded-[1.25rem] bg-[#18306d] p-3.5">
-                  <div className="grid gap-3.5">
-                    <div className="grid gap-3.5 rounded-[1rem] bg-white/6 p-2.5 md:grid-cols-2">
-                      <div className="relative min-h-[16.4rem] overflow-visible rounded-[0.7rem] bg-white/7">
-                        <div
-                          className="absolute inset-0 overflow-hidden rounded-[0.7rem] bg-[#274389]"
-                          style={{ clipPath: "polygon(14% 0, 100% 0, 100% 100%, 0 100%, 0 14%)" }}
-                        >
-                          <Image
-                            src={whyChooseUsProjects[0].image}
-                            alt={whyChooseUsProjects[0].title}
-                            fill
-                            sizes="(max-width: 768px) 100vw, 45vw"
-                            className="object-cover"
-                          />
-                        </div>
-                        <span className="absolute left-1.5 top-1.5 h-4 w-4 rounded-full bg-white/9" />
-                      </div>
-
-                      <div className="flex flex-col justify-between rounded-[0.7rem] bg-white/4 px-5 py-5 sm:px-6 sm:py-6">
-                        <div>
-                          <h4 className="text-[1.08rem] font-semibold text-white">{whyChooseUsProjects[0].title}</h4>
-                          <p className="mt-2 text-[13px] leading-6 text-white/72">
-                            {whyChooseUsProjects[0].description}
-                          </p>
-                          <div className="mt-4 space-y-2 text-[12px] text-white/78">
-                            <div className="flex items-center gap-2">
-                              <MapPin className="h-3.5 w-3.5 text-[#e77b2b]" />
-                              <span>{whyChooseUsProjects[0].location}</span>
-                            </div>
-                            <div className="flex items-center gap-2">
-                              <BriefcaseBusiness className="h-3.5 w-3.5 text-[#e77b2b]" />
-                              <span>{whyChooseUsProjects[0].focus}</span>
-                            </div>
-                            <div className="flex items-center gap-2">
-                              <CalendarClock className="h-3.5 w-3.5 text-[#e77b2b]" />
-                              <span>{whyChooseUsProjects[0].timing}</span>
-                            </div>
-                          </div>
-                        </div>
-
-                        <Link
-                          href={whyChooseUsProjects[0].href}
-                          className="mt-5 inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#e77b2b] transition hover:text-white"
-                        >
-                          Learn more
-                          <ArrowRight className="h-3.5 w-3.5" />
-                        </Link>
-                      </div>
-                    </div>
-
-                    <div className="grid gap-3.5 rounded-[1rem] bg-white/6 p-2.5 md:grid-cols-2">
-                      <div className="flex flex-col justify-between rounded-[0.7rem] bg-white/4 px-5 py-5 sm:px-6 sm:py-6">
-                        <div>
-                          <h4 className="text-[1.08rem] font-semibold text-white">{whyChooseUsProjects[1].title}</h4>
-                          <p className="mt-2 text-[13px] leading-6 text-white/72">
-                            {whyChooseUsProjects[1].description}
-                          </p>
-                          <div className="mt-4 space-y-2 text-[12px] text-white/78">
-                            <div className="flex items-center gap-2">
-                              <MapPin className="h-3.5 w-3.5 text-[#e77b2b]" />
-                              <span>{whyChooseUsProjects[1].location}</span>
-                            </div>
-                            <div className="flex items-center gap-2">
-                              <BriefcaseBusiness className="h-3.5 w-3.5 text-[#e77b2b]" />
-                              <span>{whyChooseUsProjects[1].focus}</span>
-                            </div>
-                            <div className="flex items-center gap-2">
-                              <CalendarClock className="h-3.5 w-3.5 text-[#e77b2b]" />
-                              <span>{whyChooseUsProjects[1].timing}</span>
-                            </div>
-                          </div>
-                        </div>
-
-                        <Link
-                          href={whyChooseUsProjects[1].href}
-                          className="mt-5 inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#e77b2b] transition hover:text-white"
-                        >
-                          Learn more
-                          <ArrowRight className="h-3.5 w-3.5" />
-                        </Link>
-                      </div>
-
-                      <div className="relative min-h-[16.4rem] overflow-visible rounded-[0.7rem] bg-white/7">
-                        <div
-                          className="absolute inset-0 overflow-hidden rounded-[0.7rem] bg-[#274389]"
-                          style={{ clipPath: "polygon(0 0, 86% 0, 100% 14%, 100% 100%, 0 100%)" }}
-                        >
-                          <Image
-                            src={whyChooseUsProjects[1].image}
-                            alt={whyChooseUsProjects[1].title}
-                            fill
-                            sizes="(max-width: 768px) 100vw, 45vw"
-                            className="object-cover"
-                          />
-                        </div>
-                        <span className="absolute right-1.5 top-1.5 h-4 w-4 rounded-full bg-white/9" />
-                      </div>
-                    </div>
-                  </div>
+          <div className="grid gap-x-8 gap-y-7 py-8 md:grid-cols-3">
+            {whyChooseUsSteps.map((item, index) => (
+              <Reveal key={item.title} delay={index * 0.04}>
+                <article className="border-t border-black/10 pt-4">
+                  <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">{item.step}</p>
+                  <h3 className="mt-3 text-lg font-semibold text-ink">{item.title}</h3>
+                  <p className="mt-2 text-sm leading-6 text-slate">{item.description}</p>
                 </article>
               </Reveal>
-            </div>
+            ))}
+          </div>
 
-            <div className="mt-6 flex justify-center">
-              <Link
-                href="/services"
-                className="inline-flex items-center justify-center rounded-full bg-[#e77b2b] px-4 py-2.5 text-[13px] font-semibold text-white transition hover:bg-[#d66d22]"
-              >
-                View all services
+          <div className="border-t border-black/10 pt-8">
+            <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+              <div>
+                <p className="text-xs font-bold uppercase tracking-[0.28em] text-accent">Why Milimani</p>
+                <h3 className="mt-2 text-2xl font-semibold text-ink">Local service, thoughtfully delivered.</h3>
+              </div>
+              <Link href="/services" className="inline-flex items-center gap-2 text-sm font-semibold text-ink transition-colors hover:text-accent">
+                View all services <ArrowRight className="h-4 w-4" />
               </Link>
+            </div>
+            <div className="grid gap-8 md:grid-cols-2">
+              {whyChooseUsProjects.map((project) => (
+                <article key={project.title} className="grid gap-4 sm:grid-cols-[0.9fr_1.1fr] sm:items-center">
+                  <Link href={project.href} className="relative aspect-[1.25/1] overflow-hidden bg-[#f0f0ed]">
+                    <Image
+                      src={project.image}
+                      alt={project.title}
+                      fill
+                      sizes="(max-width: 768px) 100vw, 40vw"
+                      className="object-cover transition duration-500 hover:scale-[1.025]"
+                    />
+                  </Link>
+                  <div>
+                    <h4 className="text-lg font-semibold text-ink">{project.title}</h4>
+                    <p className="mt-2 text-sm leading-6 text-slate">{project.description}</p>
+                    <div className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-xs text-slate">
+                      <span className="inline-flex items-center gap-1.5"><MapPin className="h-3.5 w-3.5 text-accent" />{project.location}</span>
+                      <span className="inline-flex items-center gap-1.5"><BriefcaseBusiness className="h-3.5 w-3.5 text-accent" />{project.focus}</span>
+                      <span className="inline-flex items-center gap-1.5"><CalendarClock className="h-3.5 w-3.5 text-accent" />{project.timing}</span>
+                    </div>
+                    <Link href={project.href} className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-ink transition-colors hover:text-accent">
+                      Explore service <ArrowRight className="h-4 w-4" />
+                    </Link>
+                  </div>
+                </article>
+              ))}
             </div>
           </div>
         </div>
@@ -548,9 +424,9 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section className="px-3 pb-10 pt-16 sm:px-4 lg:px-5 lg:pt-[4.5rem]">
-        <div className="mx-auto max-w-[84rem] overflow-hidden rounded-[1rem] border border-black/6 bg-[#f6f0ea] text-ink shadow-card">
-          <div className="grid gap-6 px-5 py-7 sm:px-8 sm:py-8 lg:grid-cols-[1fr_0.78fr]">
+      <section className="border-t border-black/10 px-3 pb-10 pt-16 sm:px-4 lg:px-5 lg:pt-20">
+        <div className="mx-auto max-w-[84rem]">
+          <div className="grid gap-8 lg:grid-cols-[1fr_0.78fr]">
             <Reveal>
               <p className="text-[11px] font-bold uppercase tracking-[0.28em] text-accent">Contact & Quotes</p>
               <h2 className="mt-3 text-[1.65rem] font-semibold leading-tight sm:text-[1.9rem]">
@@ -562,29 +438,29 @@ export default async function HomePage() {
               </p>
             </Reveal>
             <Reveal delay={0.08}>
-              <div className="rounded-[1rem] border border-black/6 bg-white p-4 text-ink shadow-card">
+              <div className="border-t border-black/10 pt-4 text-ink">
                 <a
                   href="tel:+254712345001"
-                  className="mb-3 flex items-center gap-3 rounded-[0.9rem] border border-black/6 bg-[#faf8f6] px-4 py-3 text-sm font-semibold"
+                  className="mb-3 flex items-center gap-3 border-b border-black/10 pb-3 text-sm font-semibold"
                 >
                   <PhoneCall className="h-5 w-5 text-accent" />
                   +254 712 345 001
                 </a>
                 <a
                   href="mailto:quotes@milimanievents.co.ke"
-                  className="mb-3 block rounded-[0.9rem] border border-black/6 bg-[#faf8f6] px-4 py-3 text-sm font-semibold"
+                  className="mb-5 block border-b border-black/10 pb-3 text-sm font-semibold"
                 >
                   quotes@milimanievents.co.ke
                 </a>
                 <div className="flex flex-col gap-3 sm:flex-row">
                   <Link
                     href="/contact"
-                    className="inline-flex items-center justify-center gap-2 rounded-[0.9rem] border border-black/10 px-4 py-3 text-sm font-semibold text-ink transition hover:border-black/20"
+                    className="inline-flex items-center justify-center gap-2 border border-black/15 px-4 py-3 text-sm font-semibold text-ink transition hover:border-black/40"
                   >
                     Contact Page
                   </Link>
                   <QuoteTrigger
-                    className="inline-flex items-center justify-center gap-2 rounded-[0.9rem] bg-accent px-4 py-3 text-sm font-semibold text-white transition hover:bg-accentDeep"
+                    className="inline-flex items-center justify-center gap-2 bg-accent px-4 py-3 text-sm font-semibold text-white transition hover:bg-accentDeep"
                     service="General Quote Request"
                   >
                     Get a Quote

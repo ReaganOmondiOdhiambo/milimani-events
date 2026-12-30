@@ -46,42 +46,42 @@ export default async function ContactPage() {
   ];
 
   return (
-    <main className="overflow-x-hidden bg-smoke">
+    <main className="overflow-x-hidden bg-white">
       <NavBar logo={logo} services={services} solidOnLoad />
 
-      <section className="px-3 pb-10 pt-28 sm:px-4 lg:px-5 lg:pb-14 lg:pt-32">
+      <section className="px-3 pb-12 pt-32 sm:px-4 lg:px-5 lg:pb-16">
         <div className="mx-auto max-w-[84rem]">
           <Reveal>
-            <div className="mx-auto max-w-4xl text-center">
-              <h1 className="text-balance text-3xl font-semibold leading-[1.08] text-accent sm:text-4xl lg:text-5xl">
-                Share your idea. We&apos;ll make it unforgettable.
+            <div className="max-w-3xl">
+              <p className="text-xs font-bold uppercase tracking-[0.3em] text-accent">Contact Milimani</p>
+              <h1 className="mt-4 text-balance text-4xl font-semibold leading-[1.04] text-ink sm:text-5xl">
+                Let&apos;s talk about what you need.
               </h1>
+              <p className="mt-5 max-w-2xl text-base leading-7 text-slate sm:text-lg sm:leading-8">
+                Reach out to our team for service details, availability, or a quote. We&apos;ll help you find the right next step.
+              </p>
             </div>
           </Reveal>
 
-          <div className="mt-12 grid gap-6 lg:grid-cols-4">
+          <div className="mt-12 grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
             {contactHighlights.map((item, index) => {
               const Icon = item.icon;
               const content = (
-                <>
-                  <div className="flex h-12 w-12 items-center justify-center rounded-full border border-black/10">
-                    <Icon className="h-5 w-5 text-ink" />
-                  </div>
-                  <div>
-                    <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-ink/65">{item.label}</p>
-                    <p className="mt-2 text-base leading-7 text-ink sm:text-[1.05rem]">{item.value}</p>
-                  </div>
-                </>
+                <div className="border-t border-black/10 pt-4">
+                  <Icon className="h-5 w-5 text-accent" />
+                  <p className="mt-4 text-[11px] font-semibold uppercase tracking-[0.18em] text-slate">{item.label}</p>
+                  <p className="mt-2 text-[15px] leading-6 text-ink">{item.value}</p>
+                </div>
               );
 
               return (
                 <Reveal key={item.label} delay={index * 0.04}>
                   {item.href ? (
-                    <a href={item.href} className="flex items-start gap-4">
+                    <a href={item.href} className="block transition-colors hover:text-accent">
                       {content}
                     </a>
                   ) : (
-                    <div className="flex items-start gap-4">{content}</div>
+                    content
                   )}
                 </Reveal>
               );
@@ -90,16 +90,16 @@ export default async function ContactPage() {
         </div>
       </section>
 
-      <section className="px-3 pb-14 pt-6 sm:px-4 lg:px-5">
-        <div className="mx-auto grid max-w-[84rem] gap-6 lg:grid-cols-[0.98fr_1.02fr]">
-          <Reveal className="h-full">
-            <div className="h-full rounded-[1.25rem] bg-[#d6b792] px-7 py-8 shadow-soft sm:px-8 sm:py-10">
+      <section className="border-t border-black/10 px-3 py-12 sm:px-4 lg:px-5 lg:py-16">
+        <div className="mx-auto grid max-w-[84rem] gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
+          <Reveal>
+            <div>
               <ContactInquiryForm />
             </div>
           </Reveal>
 
-          <Reveal delay={0.06} className="h-full">
-            <div className="relative h-full min-h-[34rem] overflow-hidden rounded-[1.25rem] bg-white shadow-soft">
+          <Reveal delay={0.06}>
+            <div className="relative min-h-[24rem] overflow-hidden bg-[#f0f0ed] sm:min-h-[30rem] lg:min-h-[36rem]">
               <Image
                 src={venueImage}
                 alt="Milimani Events contact"

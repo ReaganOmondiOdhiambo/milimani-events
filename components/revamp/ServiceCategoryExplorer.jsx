@@ -34,8 +34,8 @@ export default function ServiceCategoryExplorer({
 
   return (
     <div className="mt-12">
-      <div className="overflow-x-auto pb-3">
-        <div className="flex min-w-max gap-3">
+      <div className="overflow-x-auto">
+        <div className="flex min-w-max gap-6 border-b border-black/10">
           {categories.map((category, index) => {
             const isActive = index === activeIndex;
             const categorySlug = slugifyCategory(category.name);
@@ -44,10 +44,10 @@ export default function ServiceCategoryExplorer({
               <Link
                 key={category.name}
                 href={`/services/${serviceSlug}?category=${categorySlug}#categories`}
-                className={`rounded-full border px-4 py-3 text-left text-sm font-medium transition ${
+                className={`border-b-2 px-1 py-4 text-left text-sm font-semibold transition-colors ${
                   isActive
-                    ? "border-accent bg-accent text-white shadow-card"
-                    : "border-black/10 bg-white text-ink hover:border-black/20 hover:bg-black/[0.02]"
+                    ? "border-accent text-accent"
+                    : "border-transparent text-slate hover:text-ink"
                 }`}
               >
                 {category.name}
@@ -57,7 +57,7 @@ export default function ServiceCategoryExplorer({
         </div>
       </div>
 
-      <div id="categories" className="mt-8 overflow-hidden rounded-[2rem] border border-black/6 bg-white shadow-card">
+      <div id="categories" className="mt-8">
         <AnimatePresence mode="wait">
           <motion.div
             key={activeCategory.name}
@@ -65,9 +65,9 @@ export default function ServiceCategoryExplorer({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
-            className="grid gap-0 lg:grid-cols-[0.85fr_1.15fr]"
+            className="grid gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:items-center"
           >
-            <div className="flex flex-col justify-between bg-[#fffaf6] px-6 py-8 sm:px-8 sm:py-10">
+            <div className="flex flex-col justify-between py-2">
               <div>
                 <p className="text-xs font-bold uppercase tracking-[0.3em] text-accent">Category</p>
                 <h3 className="mt-4 max-w-lg text-[1.9rem] font-semibold leading-tight text-ink sm:text-[2.2rem]">
@@ -79,14 +79,14 @@ export default function ServiceCategoryExplorer({
               </div>
 
               <div className="mt-8 space-y-5">
-                <div className="inline-flex items-center gap-3 rounded-full bg-black/[0.03] px-4 py-3 text-sm text-slate">
+                <div className="inline-flex items-start gap-3 text-sm leading-6 text-slate">
                   <Check className="h-4 w-4 text-accent" />
                   <span>{activeCategory.meta}</span>
                 </div>
 
                 <div className="flex flex-col gap-3 sm:flex-row">
                   <QuoteTrigger
-                    className="inline-flex items-center justify-center gap-2 rounded-full bg-accent px-5 py-3 text-sm font-semibold text-white transition hover:bg-accentDeep"
+                    className="inline-flex items-center justify-center gap-2 bg-accent px-5 py-3 text-sm font-semibold text-white transition hover:bg-accentDeep"
                     service={serviceName}
                     category={activeCategory.name}
                     notes={`Interested category: ${activeCategory.name}`}
@@ -96,7 +96,7 @@ export default function ServiceCategoryExplorer({
                   </QuoteTrigger>
                   <a
                     href="tel:+254712345001"
-                    className="inline-flex items-center justify-center rounded-full border border-black/10 px-5 py-3 text-sm font-semibold text-ink transition hover:border-black/20"
+                    className="inline-flex items-center justify-center border border-black/15 px-5 py-3 text-sm font-semibold text-ink transition hover:border-black/40"
                   >
                     Call Us
                   </a>
@@ -104,7 +104,7 @@ export default function ServiceCategoryExplorer({
               </div>
             </div>
 
-            <div className="relative min-h-[22rem] bg-sand sm:min-h-[28rem]">
+            <div className="relative min-h-[22rem] bg-[#f0f0ed] sm:min-h-[28rem]">
               <Image
                 src={activeImage}
                 alt={`${serviceName} - ${activeCategory.name}`}

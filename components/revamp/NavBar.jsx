@@ -16,7 +16,7 @@ const mainLinks = [
   { href: "/contact", label: "Contact us" },
 ];
 
-export default function NavBar({ logo, services = [], solidOnLoad = false }) {
+export default function NavBar({ logo, services = [], solidOnLoad = false, transparentOnLoad = false }) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const pathname = usePathname();
@@ -28,15 +28,15 @@ export default function NavBar({ logo, services = [], solidOnLoad = false }) {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const solidNav = solidOnLoad || pathname !== "/" || isScrolled;
+  const solidNav = solidOnLoad || (!transparentOnLoad && pathname !== "/") || isScrolled;
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 px-3 pt-4 sm:px-4 lg:px-5">
+    <header className="fixed inset-x-0 top-0 z-50">
       <div
-        className={`mx-auto flex max-w-[84rem] items-center justify-between rounded-full border px-4 py-3 transition-all duration-500 ${
+        className={`mx-auto flex max-w-[84rem] items-center justify-between border-b px-3 py-3 transition-colors duration-300 sm:px-4 lg:px-5 ${
           solidNav
-            ? "border-black/5 bg-white/96 text-ink shadow-soft backdrop-blur-xl"
-            : "border-white/10 bg-transparent text-white"
+            ? "border-black/10 bg-white/96 text-ink backdrop-blur-xl"
+            : "border-white/15 bg-transparent text-white"
         }`}
       >
         <Link href="/#home" className="flex items-center gap-3">
