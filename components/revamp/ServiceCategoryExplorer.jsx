@@ -43,7 +43,7 @@ export default function ServiceCategoryExplorer({
             return (
               <Link
                 key={category.name}
-                href={`/services/${serviceSlug}?category=${categorySlug}#categories`}
+                href={`/services/${serviceSlug}?category=${categorySlug}`}
                 className={`border-b-2 px-1 py-4 text-left text-sm font-semibold transition-colors ${
                   isActive
                     ? "border-accent text-accent"
