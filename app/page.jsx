@@ -32,37 +32,37 @@ export default async function HomePage() {
     {
       src: "https://res.cloudinary.com/dwxm1x2ig/video/upload/v1776328597/milimani-site/download.mp4",
       label: "Milimani Events",
-      description: "Tents, chairs, sound, and setup support for polished occasions.",
+      description: "Tents chairs sound and setup support for polished occasions",
     },
     {
       src: "https://res.cloudinary.com/dwxm1x2ig/video/upload/v1776328814/milimani-site/Untitled-design-%281%29.mp4",
       label: "Milimani Farm",
-      description: "Broilers, eggs, cockrails, and local chicken supply made simple.",
+      description: "Broilers eggs cockrails and local chicken supply made simple",
     },
     {
       src: "https://res.cloudinary.com/dwxm1x2ig/video/upload/v1776329225/milimani-site/Untitled-design-%282%29.mp4",
       label: "Milimani Carwash",
-      description: "Carwash lifestyle services with bar, kitchen, and water refill convenience.",
+      description: "Carwash lifestyle services with bar kitchen and water refill convenience",
     },
     {
       src: "https://res.cloudinary.com/dwxm1x2ig/video/upload/v1776329484/milimani-site/Untitled-design-%283%29.mp4",
       label: "Milimani Hearse",
-      description: "Practical transport options for group movement and utility support.",
+      description: "Practical transport options for group movement and utility support",
     },
     {
       src: "https://res.cloudinary.com/dwxm1x2ig/video/upload/v1776329531/milimani-site/Untitled-design-%284%29.mp4",
       label: "Milimani Events",
-      description: "Event support that brings tents, seating, sound, and setup into one clear request.",
+      description: "Event support that brings tents seating sound and setup into one clear request",
     },
     {
       src: "https://res.cloudinary.com/dwxm1x2ig/video/upload/v1776329820/milimani-site/Untitled-design-%285%29.mp4",
       label: "Milimani Lifestyle",
-      description: "Everyday services, food, carwash, and convenience brought closer to the community.",
+      description: "Everyday services food carwash and convenience brought closer to the community",
     },
     {
       src: "https://res.cloudinary.com/dwxm1x2ig/video/upload/v1776330034/milimani-site/Untitled-design-%286%29.mp4",
       label: "Milimani Transport",
-      description: "Reliable vehicle and hearse support for family, event, and group movement needs.",
+      description: "Reliable vehicle and hearse support for family event and group movement needs",
     },
   ];
   const logo = firstMatch(localImages, "logo", localImages[0]);
@@ -79,32 +79,32 @@ export default async function HomePage() {
   const busImages = cloudinaryImages?.services?.["milimani-hearse"]?.categories?.["33-seater-bus"] ?? hearseImages;
   const rootImages = cloudinaryImages?.uncategorized ?? localImages;
 
-  const aboutImages = [eventsImages[0], carwashImages[0], farmImages[0]].filter(Boolean);
+  const aboutImages = [eventsImages[0], carwashImages[0]].filter(Boolean);
   const serviceCards = [
     {
       title: "Milimani Events",
-      description: "Tents, chairs, sound, and event setup support presented as one clear service hub.",
+      description: "Tents chairs sound and event setup support presented as one clear service hub",
       image: eventsImages[2] ?? localImages[0],
       href: "/services/milimani-events",
       tag: "Top Pick",
     },
     {
       title: "Milimani Farm",
-      description: "Broilers, eggs, cockrails, and local chicken supply made easy to browse and quote.",
+      description: "Broilers eggs cockrails and local chicken supply made easy to browse and quote",
       image: farmImages[0] ?? localImages[1],
       href: "/services/milimani-farm",
       tag: "Popular",
     },
     {
       title: "Milimani Carwash",
-      description: "Bar, kitchen, and water refill services grouped into one practical lifestyle stop.",
+      description: "Bar kitchen and water refill services grouped into one practical lifestyle stop",
       image: carwashImages[0] ?? rootImages[1] ?? localImages[2],
       href: "/services/milimani-carwash",
       tag: "Featured",
     },
     {
       title: "Milimani Hearse",
-      description: "33 seater bus, Nissan 6 seater, and Prado trailer options for transport needs.",
+      description: "33 seater bus Nissan 6 seater and Prado trailer options for transport needs",
       image: hearseImages[0] ?? localImages[3],
       href: "/services/milimani-hearse",
       tag: "Most Requested",
@@ -113,42 +113,42 @@ export default async function HomePage() {
   const tentingCards = [
     {
       title: "Sounds",
-      description: "Sound hire and playback support for celebrations, launches, and public-facing setups.",
+      description: "Sound hire and playback support for celebrations launches and public facing setups",
       image: eventSoundImages[0] ?? eventsImages[0] ?? localImages[0],
       href: "/services/milimani-events",
       tag: "Milimani Events",
     },
     {
       title: "Broilers",
-      description: "Farm supply for homes, kitchens, and repeat buyers looking for reliable poultry stock.",
+      description: "Farm supply for homes kitchens and repeat buyers looking for reliable poultry stock",
       image: broilerImages[1] ?? broilerImages[0] ?? farmImages[0] ?? localImages[1],
       href: "/services/milimani-farm?category=broilers#categories",
       tag: "Milimani Farm",
     },
     {
       title: "Milimani Kitchen",
-      description: "Food and refreshment service for people stopping by the carwash and lifestyle hub.",
+      description: "Food and refreshment service for people stopping by the carwash and lifestyle hub",
       image: kitchenImages[0] ?? carwashImages[0] ?? rootImages[1] ?? localImages[2],
       href: "/services/milimani-carwash?category=milimani-kitchen#categories",
       tag: "Milimani Carwash",
     },
     {
       title: "33 Seater Bus",
-      description: "Group transport support for movement that needs a clearer capacity option.",
+      description: "Group transport support for movement that needs a clearer capacity option",
       image: busImages[0] ?? hearseImages[0] ?? localImages[3],
       href: "/services/milimani-hearse?category=33-seater-bus#categories",
       tag: "Milimani Hearse",
     },
     {
       title: "Eggs",
-      description: "Everyday and bulk egg supply for homes, institutions, shops, and repeat orders.",
+      description: "Everyday and bulk egg supply for homes institutions shops and repeat orders",
       image: eggImages[0] ?? broilerImages[2] ?? localChickenImages[0] ?? farmImages[0] ?? localImages[4],
       href: "/services/milimani-farm?category=eggs#categories",
       tag: "Milimani Farm",
     },
     {
       title: "Bar",
-      description: "A chill stop with drinks and a relaxed social environment while on site.",
+      description: "A chill stop with drinks and a relaxed social environment while on site",
       image: barImages[0] ?? carwashImages[0] ?? rootImages[1] ?? localImages[5],
       href: "/services/milimani-carwash?category=bar#categories",
       tag: "Milimani Carwash",
@@ -171,40 +171,40 @@ export default async function HomePage() {
       step: "Step 1",
       title: "Understand the request",
       description:
-        "We begin with the actual need, the service required, and the practical details that shape a useful quote.",
+        "We begin with the actual need the service required and the practical details that shape a useful quote",
     },
     {
       step: "Step 2",
       title: "Match the right category",
       description:
-        "From tents to broilers to transport, we guide clients to the right category without unnecessary back and forth.",
+        "From tents to broilers to transport we guide clients to the right category without unnecessary back and forth",
     },
     {
       step: "Step 3",
-      title: "Deliver with follow-through",
+      title: "Deliver with follow through",
       description:
-        "Once the request is clear, we stay responsive through setup, supply, or transport so the process feels steady.",
+        "Once the request is clear we stay responsive through setup supply or transport so the process feels steady",
     },
   ];
   const whyChooseUsProjects = [
     {
       title: "Milimani Events",
       description:
-        "Tents, seating, sound, and practical setup support presented in one clear service flow for polished occasions.",
+        "Tents seating sound and practical setup support presented in one clear service flow for polished occasions",
       image: eventsImages[1] ?? eventsImages[0] ?? localImages[0],
       href: "/services/milimani-events",
       location: "Homabay",
-      focus: "Tents, sound, chairs",
+      focus: "Tents sound chairs",
       timing: "Fast quote support",
     },
     {
       title: "Milimani Farm",
       description:
-        "Broilers, local chicken, and farm supply options organized so clients can identify the right category quickly.",
+        "Broilers local chicken and farm supply options organized so clients can identify the right category quickly",
       image: farmImages[1] ?? farmImages[0] ?? localImages[1],
       href: "/services/milimani-farm",
       location: "Homabay",
-      focus: "Broilers, eggs, local chicken",
+      focus: "Broilers eggs local chicken",
       timing: "Everyday supply enquiries",
     },
   ];
@@ -220,13 +220,13 @@ export default async function HomePage() {
 
             <Reveal delay={0.06}>
               <h1 className="mt-6 text-balance text-4xl font-semibold leading-[0.94] sm:text-5xl lg:text-6xl">
-                Everything you need, from <span className="text-accent">events to everyday essentials</span>
+                Everything you need from <span className="text-accent">events to everyday essentials</span>
               </h1>
             </Reveal>
             <Reveal delay={0.12}>
               <p className="mt-6 max-w-2xl text-[15px] leading-7 text-white/74 sm:text-base sm:leading-8">
-                Discover event hire, farm produce, lifestyle services, and transport options in one
-                clear place, with faster enquiries and a smoother quote experience.
+                Discover event hire farm produce lifestyle services and transport options in one
+                clear place with faster enquiries and a smoother quote experience
               </p>
             </Reveal>
             <Reveal delay={0.18}>
@@ -251,32 +251,56 @@ export default async function HomePage() {
       </section>
 
       <section id="about" className="px-3 py-16 sm:px-4 lg:px-5 lg:py-24">
-        <div className="mx-auto grid max-w-[84rem] gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:items-center">
-          <Reveal>
-            <SectionIntro
-              eyebrow="About Us"
-              title="We are Milimani  a multi-service business built in Homabay, for the people of Homabay."
-              description="Since 2016, we have grown from a single hearse service into a trusted provider of event solutions, farming products, transport services, and lifestyle services. Our goal is simple: to bring essential services closer to the community in a reliable, affordable, and accessible way."
-            />
-            <p className="mt-8 text-[14px] leading-7 text-slate sm:text-[15px] sm:leading-8">
-              Whether it&apos;s supporting events, providing fresh farm products, offering transport
-              solutions, or delivering everyday services, we are committed to quality and trust in
-              everything we do. We are not just a business — we are part of the community.
-            </p>
-          </Reveal>
+        <div className="mx-auto max-w-[84rem]">
+          <div className="grid gap-5 md:grid-cols-[1fr_0.85fr] md:items-end">
+            <Reveal>
+              <h2 className="max-w-xl text-3xl font-semibold leading-tight text-ink sm:text-4xl">
+                Who We Are and Why We Care
+              </h2>
+            </Reveal>
+            <Reveal delay={0.06}>
+              <p className="max-w-md text-sm leading-6 text-slate md:justify-self-end">
+                Since 2016 we have grown into a trusted local team serving our community across events farming lifestyle and transport
+              </p>
+            </Reveal>
+          </div>
 
-          <Reveal delay={0.08}>
-            <div className="grid grid-cols-2 gap-3">
-              {aboutImages.map((image, index) => (
-                <div
-                  key={image}
-                  className={`relative overflow-hidden bg-[#f0f0ed] ${index === 0 ? "col-span-2 aspect-[1.8/1]" : "aspect-square"}`}
+          <div className="mt-7 grid gap-4 md:grid-cols-2 md:items-stretch">
+            <Reveal>
+              <div className="relative aspect-[0.95/1] overflow-hidden rounded-[1.1rem] bg-[#f0f0ed]">
+                <Image
+                  src={aboutImages[0]}
+                  alt="Milimani team supporting local events"
+                  fill
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                  className="object-cover"
+                />
+              </div>
+            </Reveal>
+            <Reveal delay={0.08} className="flex flex-col gap-5">
+              <div className="relative aspect-[1.7/1] overflow-hidden rounded-[1.1rem] bg-[#f0f0ed]">
+                <Image
+                  src={aboutImages[1] ?? aboutImages[0]}
+                  alt="Milimani lifestyle services"
+                  fill
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                  className="object-cover"
+                />
+              </div>
+              <div className="flex flex-1 flex-col items-start justify-center">
+                <p className="max-w-xl text-sm leading-6 text-slate sm:text-[15px] sm:leading-7">
+                  From <span className="font-semibold text-accent">planning</span> to delivery we bring useful services closer to home and support every customer with care
+                </p>
+                <Link
+                  href="/services"
+                  className="mt-5 inline-flex items-center gap-2 rounded-full border border-black/15 px-4 py-2.5 text-xs font-semibold uppercase tracking-wide text-ink transition hover:border-accent hover:text-accent"
                 >
-                  <Image src={image} alt={`About image ${index + 1}`} fill sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover" />
-                </div>
-              ))}
-            </div>
-          </Reveal>
+                  Explore our services
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+              </div>
+            </Reveal>
+          </div>
         </div>
       </section>
 
@@ -285,8 +309,8 @@ export default async function HomePage() {
           <Reveal>
             <SectionIntro
               eyebrow="What we do"
-              title="Everyday services, all in one place."
-              description="Explore practical support for events, farming, carwash, and transport—delivered by one local team."
+              title="Everyday services all in one place"
+              description="Explore practical support for events farming carwash and transport delivered by one local team"
               centered
             />
           </Reveal>
@@ -312,8 +336,8 @@ export default async function HomePage() {
           <Reveal>
             <SectionIntro
               eyebrow="Service Highlights"
-              title="A closer look at what we offer."
-              description="Browse a few of the services our clients ask about most."
+              title="A closer look at what we offer"
+              description="Browse a few of the services our clients ask about most"
             />
           </Reveal>
           <div className="mt-10 grid gap-x-6 gap-y-8 sm:grid-cols-2 xl:grid-cols-3">
@@ -339,7 +363,7 @@ export default async function HomePage() {
             <div className="max-w-xl">
               <p className="text-xs font-bold uppercase tracking-[0.28em] text-accent">How we work</p>
               <h2 className="mt-3 text-3xl font-semibold leading-tight text-ink sm:text-4xl">
-                Straightforward from start to finish.
+                Straightforward from start to finish
               </h2>
             </div>
             <Link href="/services" className="inline-flex items-center gap-2 text-sm font-semibold text-ink transition-colors hover:text-accent">
@@ -363,7 +387,7 @@ export default async function HomePage() {
             <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
               <div>
                 <p className="text-xs font-bold uppercase tracking-[0.28em] text-accent">Why Milimani</p>
-                <h3 className="mt-2 text-2xl font-semibold text-ink">Local service, thoughtfully delivered.</h3>
+                <h3 className="mt-2 text-2xl font-semibold text-ink">Local service thoughtfully delivered</h3>
               </div>
               <Link href="/services" className="inline-flex items-center gap-2 text-sm font-semibold text-ink transition-colors hover:text-accent">
                 View all services <ArrowRight className="h-4 w-4" />
@@ -405,8 +429,8 @@ export default async function HomePage() {
           <Reveal>
             <SectionIntro
               eyebrow="Gallery"
-              title="A cleaner gallery preview that now leads into service-specific browsing."
-              description="Use the full gallery page to explore visuals by Milimani Events, Farm, Carwash, or Hearse instead of browsing one mixed collection only."
+              title="See more of Milimani"
+              description="Explore photos from Milimani Events Farm Carwash and Hearse services"
               centered
             />
           </Reveal>
@@ -428,13 +452,12 @@ export default async function HomePage() {
         <div className="mx-auto max-w-[84rem]">
           <div className="grid gap-8 lg:grid-cols-[1fr_0.78fr]">
             <Reveal>
-              <p className="text-[11px] font-bold uppercase tracking-[0.28em] text-accent">Contact & Quotes</p>
+              <p className="text-[11px] font-bold uppercase tracking-[0.28em] text-accent">Contact and Quotes</p>
               <h2 className="mt-3 text-[1.65rem] font-semibold leading-tight sm:text-[1.9rem]">
-                Need a direct line to the team?
+                Need a direct line to the team
               </h2>
               <p className="mt-3 max-w-2xl text-[13px] leading-6 text-slate sm:text-[14px] sm:leading-7">
-                Visit the contact page for branch details, business hours, and a cleaner enquiry form,
-                or open a quick quote request right away.
+                Visit the contact page for branch details business hours and an enquiry form or request a quick quote
               </p>
             </Reveal>
             <Reveal delay={0.08}>
